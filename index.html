@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Black Is Black</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div class="plugin">
+  <header>
+    <img src="/icon.png" alt="">
+    <h1 data-i18n="app.title">Black Is Black</h1>
+    <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" id="lang-fr" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+    </div>
+  </header>
+
+  <nav class="cv-tabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Sections">
+    <button type="button" role="tab" id="tab-gen" data-p="gen" aria-selected="true" class="cv-on" data-i18n="tab.gen">Generate</button>
+    <button type="button" role="tab" id="tab-table" data-p="table" aria-selected="false" data-i18n="tab.table">Table</button>
+    <button type="button" role="tab" id="tab-checks" data-p="checks" aria-selected="false" data-i18n="tab.checks">Checks</button>
+    <button class="cv-sync" id="sync" type="button" data-i18n="sync.label" data-i18n-title="sync.tip" title="Re-read colors and tokens from Penpot">Sync from Penpot</button>
+  </nav>
+
+  <div id="p-gen" class="cv-panel" role="tabpanel" aria-labelledby="tab-gen">
+    <main>
+      <section class="cv-card">
+        <div class="cv-seg" id="kind" role="group" data-i18n-aria="gen.kindAria" aria-label="Swatch type">
+          <button type="button" data-k="colors" class="cv-on" aria-pressed="true" data-i18n="gen.kindColors">Library colors</button>
+          <button type="button" data-k="tokens" aria-pressed="false" data-i18n="gen.kindTokens">Tokens (set)</button>
+        </div>
+        <div class="cv-field">
+          <label for="source" data-i18n="gen.source">Swatch to convert</label>
+          <select class="cv-input" id="source"></select>
+        </div>
+        <div class="cv-two">
+          <div class="cv-field"><label for="from" data-i18n="gen.from">Replace</label><input class="cv-input" type="text" id="from" value="Dark" spellcheck="false" autocomplete="off"></div>
+          <div class="cv-field"><label for="to" data-i18n="gen.to">With</label><input class="cv-input" type="text" id="to" value="Light" spellcheck="false" autocomplete="off"></div>
+        </div>
+        <p class="cv-dest" id="target"></p>
+      </section>
+
+      <section class="cv-card">
+        <div class="cv-field">
+          <label for="mode" data-i18n="gen.method">Method</label>
+          <select class="cv-input" id="mode">
+            <option value="flip" data-i18n="gen.mode.flip">Balanced inversion (recommended)</option>
+            <option value="invert" data-i18n="gen.mode.invert">Strict inversion (1 − lightness)</option>
+            <option value="mirror" data-i18n="gen.mode.mirror">Scale mirror (050 ↔ 900, 100 ↔ 800…)</option>
+          </select>
+        </div>
+        <div class="cv-field">
+          <label for="chroma"><span data-i18n="gen.chroma">Saturation</span> <b id="chromaVal">100 %</b></label>
+          <input type="range" id="chroma" min="50" max="120" value="100">
+        </div>
+        <label class="cv-check"><input type="checkbox" id="keep"> <span data-i18n="gen.keep">Keep vivid colors (accents) as they are</span></label>
+      </section>
+
+      <section>
+        <div class="cv-head"><h2 data-i18n="gen.preview">Preview</h2><span id="count"></span></div>
+        <div id="preview"></div>
+        <p class="cv-legend" id="legend" data-i18n="gen.legend" hidden></p>
+      </section>
+    </main>
+    <footer class="cv-bar">
+      <p id="status"></p>
+      <button class="cv-btn cv-lit" id="go" type="button" disabled></button>
+    </footer>
+  </div>
+
+  <div id="p-table" class="cv-panel" role="tabpanel" aria-labelledby="tab-table" hidden>
+    <main>
+      <section class="cv-card" data-i18n-aria="table.modesAria" aria-label="Modes to compare">
+        <div class="cv-two">
+          <div class="cv-field"><label for="t-dark" data-i18n="table.dark">Dark mode (set)</label><select class="cv-input" id="t-dark"></select></div>
+          <div class="cv-field"><label for="t-light" data-i18n="table.light">Light mode (set)</label><select class="cv-input" id="t-light"></select></div>
+        </div>
+        <details class="cv-more">
+          <summary data-i18n="table.settings">Contrast and backup settings</summary>
+          <div class="cv-field"><label for="t-text" data-i18n="table.textWords">Words that mark a text</label><input class="cv-input" id="t-text" type="text" spellcheck="false" autocomplete="off"></div>
+          <div class="cv-field"><label for="t-bg" data-i18n="table.bgWords">Words that mark a background</label><input class="cv-input" id="t-bg" type="text" spellcheck="false" autocomplete="off"></div>
+          <div class="cv-field"><label for="t-json" data-i18n="table.json">Settings (JSON)</label><textarea class="cv-input" id="t-json" rows="4" spellcheck="false"></textarea></div>
+          <div class="cv-actions"><button class="cv-btn cv-quiet" id="t-export" type="button" data-i18n="table.export">Show my settings</button><button class="cv-btn cv-quiet" id="t-import" type="button" data-i18n="table.import">Import</button></div>
+        </details>
+      </section>
+      <section>
+        <div class="cv-head"><h2 data-i18n="table.heading">Tokens</h2><span id="t-count"></span></div>
+        <div class="cv-filter">
+          <input class="cv-input" id="t-filter" type="search" data-i18n-placeholder="table.filter" data-i18n-aria="table.filter" placeholder="Filter by name" aria-label="Filter by name" autocomplete="off">
+          <label class="cv-check"><input type="checkbox" id="t-missing"> <span data-i18n="table.missingOnly">Missing only</span></label>
+        </div>
+        <div id="t-rows" class="cv-grid" role="table" data-i18n-aria="table.aria" aria-label="Tokens by mode"></div>
+      </section>
+    </main>
+    <footer class="cv-bar">
+      <p id="t-status"></p>
+      <button class="cv-btn cv-quiet" id="t-cancel" type="button" data-i18n="bar.cancel" disabled>Cancel</button>
+      <button class="cv-btn cv-lit" id="t-apply" type="button" data-i18n="bar.apply" disabled>Apply</button>
+    </footer>
+  </div>
+
+  <div id="p-checks" class="cv-panel" role="tabpanel" aria-labelledby="tab-checks" hidden>
+    <main>
+      <section>
+        <div class="cv-head"><h2 data-i18n="checks.completeness">Completeness</h2><span id="c-count"></span></div>
+        <div id="c-complete"></div>
+      </section>
+      <section>
+        <div class="cv-head"><h2 data-i18n="checks.contrast">Text / background contrast</h2><span id="k-count"></span></div>
+        <p class="cv-legend" data-i18n="checks.legend"></p>
+        <div id="k-rows"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="cv-toast" role="status" aria-live="polite"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

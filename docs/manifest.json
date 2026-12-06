@@ -1,0 +1,12 @@
+{
+  "name": "Black Is Black",
+  "description": "Generate the Light version of a Dark swatch (library colors or color tokens), compare and edit Dark/Light tokens, check completeness and contrast. EN/FR.",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "permissions": [
+    "library:read",
+    "library:write",
+    "allow:localstorage"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "black-is-black",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Penpot plugin — Black Is Black / Noir c'est noir: generate the Light version of a Dark swatch, compare and edit Dark/Light tokens, check completeness and contrast",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --config vite.plugin.config.js",
+    "test": "node tests/test-engine.js && node tests/test-tokens.js && node tests/test-i18n.js && npm run build && node tests/test-sandbox.js && node tests/test-ui.js",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@penpot/plugin-types": "^1.6.0",
+    "jsdom": "^26.0.0",
+    "vite": "^8.0.0"
+  },
+  "license": "UNLICENSED"
+}
